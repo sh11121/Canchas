@@ -36,7 +36,7 @@ public class CanchaDAO {
     }
     public List<Cancha> obtenerTodas(){
         List<Cancha> listar = new ArrayList<>();
-        String sql = "SELECT nombre,deposte,capacidad FORM canchas";
+        String sql = "SELECT nombre,deporte,capacidad FROM canchas";
         try (Connection conn = ConexionDB.conectar(); PreparedStatement pstmt = conn.prepareStatement(sql); ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
