@@ -26,5 +26,8 @@ public class Ejemplojdbc {
 
         // 4. Iniciar el proceso de registro
         controlador.registrarNuevaCancha();
+        controlador.consultarCancha();
+        controlador.actualizarCancha();
+        controlador.eliminarCancha();
     }
 }
