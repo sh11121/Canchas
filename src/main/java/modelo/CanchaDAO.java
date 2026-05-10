@@ -35,24 +35,32 @@ public class CanchaDAO {
         }
     }
     public List<Cancha> obtenerTodas(){
-        List<Cancha> listar= new ArrayList<>();
+        List<Cancha> listar = new ArrayList<>();
         String sql = "SELECT nombre,deposte,capacidad FORM canchas";
-        try(Connection conn= ConexionDB.conectar();
-                PreparedStatement pstmt= conn.prepareStatement(sql);
-                ResultSet rs= pstmt.executeQuery()){
-        
-        while(rs.next()){
-        listar.add(new Cancha(
-        
-        rs.getString("nombre"),
-        rs.getString("deporte"),
-        rs.getInt("capacidad")
-        )
-        );
+        try (Connection conn = ConexionDB.conectar(); PreparedStatement pstmt = conn.prepareStatement(sql); ResultSet rs = pstmt.executeQuery()) {
+
+            while (rs.next()) {
+                listar.add(new Cancha(
+                        rs.getString("nombre"),
+                        rs.getString("deporte"),
+                        rs.getInt("capacidad")
+                )
+                );
+            }
+        } catch (SQLException e) {
+            System.out.print("Error en la BD:" + e.getMessage());
         }
+        return listar;
+    }
+    public boolean atualzarCapacidad(String nombre, int nuevaCapacidad){
+        String sql= "UPDATE canchas SET capacidad = ? WHERE nombre =?";
+        try(Connection conn = ConexionDB.conectar(); PreparedStatement pstmt = conn.prepareStatement(sql)){
+        pstmt.setString(1, nombre);
+        return pstmt.executeUpdate()>0;
         }catch(SQLException e){
-        System.out.print("Error en la BD:"+e.getMessage());
+        System.out.println("Error en la BD:"+e.getMessage());
+        return false;
         }
-        return listar;      
+    
     }
 }
