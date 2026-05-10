@@ -52,15 +52,26 @@ public class CanchaDAO {
         }
         return listar;
     }
-    public boolean atualzarCapacidad(String nombre, int nuevaCapacidad){
-        String sql= "UPDATE canchas SET capacidad = ? WHERE nombre =?";
-        try(Connection conn = ConexionDB.conectar(); PreparedStatement pstmt = conn.prepareStatement(sql)){
-        pstmt.setString(1, nombre);
-        return pstmt.executeUpdate()>0;
-        }catch(SQLException e){
-        System.out.println("Error en la BD:"+e.getMessage());
-        return false;
+    public boolean atualzarCapacidad(String nombre, int nuevaCapacidad) {
+        String sql = "UPDATE canchas SET capacidad = ? WHERE nombre =?";
+        try (Connection conn = ConexionDB.conectar(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1,nuevaCapacidad);
+            pstmt.setString(2, nombre);
+            return pstmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error en la BD:" + e.getMessage());
+            return false;
         }
-    
+
+    }
+    public boolean eimianrCancha(String nombre){
+    String sql = "DELETE FROM canchas WHERE nombre=?";
+     try (Connection conn = ConexionDB.conectar(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, nombre);
+            return pstmt.executeUpdate() > 0;
+     }catch (SQLException e) {
+            System.out.println("Error en la BD:" + e.getMessage());
+            return false;
+       }
     }
 }

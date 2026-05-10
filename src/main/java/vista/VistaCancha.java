@@ -11,12 +11,28 @@ package vista;
 
 
 import java.util.Scanner;
+import java.util.List;
+import modelo.Cancha;
 
 public class VistaCancha {
     private Scanner scanner;
 
     public VistaCancha() {
         scanner = new Scanner(System.in);
+    }
+    public void mostrarCanchas(List<Cancha> canchas) {
+        System.out.println("canchas registradas");
+        if (canchas.isEmpty()) {
+            System.out.println("No hay canchas registradas");
+        } else {
+            for (Cancha c : canchas) {
+                System.out.println("nombre" + c.getNombre() + "deporte" + c.getDeporte() + "Capacidad" + c.getCapacidad());
+            }
+        }
+    }
+    public int pedirNuevaCapacidad(){
+    System.out.print("ingrese la nueva capacidad:");
+    return Integer.parseInt(scanner.nextLine());
     }
 
     public String pedirNombre() {
